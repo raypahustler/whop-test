@@ -1,4 +1,4 @@
-import { getProfile, REGIONS, allowedRegions } from "@/lib/auth";
+import { requireRole, REGIONS, allowedRegions } from "@/lib/auth";
 import { ordersCheck, range } from "@/lib/data";
 import { Badge, ORDER_STATUS, Resolve, DateFilters, SheetErrors } from "../ui";
 
@@ -15,13 +15,13 @@ const Cell = ({ o, src }) => !o ? <span className="small">—</span> : (
 
 export default async function Orders({ searchParams }) {
   const sp = await searchParams;
-  const { sb, profile } = await getProfile();
+  const { sb, profile } = await requireRole("admin", "supervisor", "staff", "printer");
   const rng = range(sp);
   const { results, sheets } = await ordersCheck(sb, profile, rng, sp.region);
   const status = sp.status || "problems";
   const shown = results.filter((r) =>
     status === "all" ? true : status === "problems" ? r.status !== "ok" && !r.resolution : r.status === status);
-  const canResolve = ["admin", "supervisor"].includes(profile.role);
+  const canResolve = ["admin", "supervisor", "printer"].includes(profile.role);
   const q = (s) => `?${new URLSearchParams({ ...sp, status: s })}`;
   const n = (s) => results.filter((r) => r.status === s).length;
 

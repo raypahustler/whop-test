@@ -43,7 +43,7 @@ export async function uploadBankScreenshots(_, formData) {
 }
 
 export async function resolveItem(formData) {
-  const { sb, user } = await requireRole("admin", "supervisor");
+  const { sb, user } = await requireRole("admin", "supervisor", "printer");
   await sb.from("resolutions").upsert({
     kind: formData.get("kind"), item_key: formData.get("key"), status: formData.get("status"),
     note: formData.get("note") || null, resolved_by: user.id,

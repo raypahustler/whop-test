@@ -19,10 +19,8 @@ export default async function RootLayout({ children }) {
           <div className="shell">
             <nav className="side">
               <div className="logo">✅ Audit Check</div>
-              {profile?.role !== "printer" && <>
-                <Link href="/">📊 Dashboard</Link>
-                <Link href="/orders">📦 Check commandes</Link>
-              </>}
+              {profile?.role !== "printer" && <Link href="/">📊 Dashboard</Link>}
+              <Link href="/orders">📦 Check commandes</Link>
               <Link href="/print">🖨️ Impression</Link>
               {canMoney && <Link href="/virements">💰 Virements</Link>}
               {profile?.role !== "printer" && <Link href="/feedback">⭐ Feedback</Link>}

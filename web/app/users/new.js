@@ -9,7 +9,7 @@ export default function NewUser() {
       <label>Nom<input name="full_name" required /></label>
       <label>Email<input name="email" type="email" required /></label>
       <label>Mot de passe<input name="password" type="text" minLength={8} required /></label>
-      <label>Rôle<select name="role" defaultValue="staff"><option value="staff">Staff</option><option value="printer">Impression (ghir commandes + imprimer)</option><option value="supervisor">Superviseur</option><option value="admin">Admin</option></select></label>
+      <label>Rôle<select name="role" defaultValue="staff"><option value="staff">Staff</option><option value="printer">Prise de commande (ghir commandes + impression, b droits admin)</option><option value="supervisor">Superviseur</option><option value="admin">Admin</option></select></label>
       <label>Région<select name="region"><option value="">Ga3 les régions</option><option value="casablanca">Casablanca</option><option value="rabat">Rabat</option></select></label>
       <button disabled={pending}>➕ Zid</button>
       {state?.ok && <span className="badge ok">{state.ok}</span>}
