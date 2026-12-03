@@ -12,8 +12,10 @@ const COLS = {
   amount: cols("COL_AMOUNT", "Prix,Montant,Total"),
   payment: cols("COL_PAYMENT", "Paiement,Mode paiement"),
   status: cols("COL_STATUS", "Statut,Etat"),
+  livreur: cols("COL_LIVREUR", "Livreur"),
+  time: cols("COL_TIME", "Heure,Heure livraison"),
 };
-const OPTIONAL = ["qty", "address", "status"];
+const OPTIONAL = ["qty", "address", "status", "livreur", "time"];
 
 const MONTHS = { janvier: 1, fevrier: 2, février: 2, mars: 3, avril: 4, mai: 5, juin: 6, juillet: 7, aout: 8, août: 8, septembre: 9, octobre: 10, novembre: 11, decembre: 12, décembre: 12 };
 const pad = (n) => String(n).padStart(2, "0");
@@ -71,6 +73,8 @@ async function readRegion(region) {
         amount: toNum(get(r, "amount")),
         payment: String(get(r, "payment") ?? ""),
         status: String(get(r, "status") ?? ""),
+        livreur: String(get(r, "livreur") ?? "").trim(),
+        time: String(get(r, "time") ?? "").trim(),
       }))
       .filter((r) => r.phone || r.client_name);
     const missing = Object.entries(c).filter(([k, i]) => i < 0 && !OPTIONAL.includes(k)).map(([k]) => k);

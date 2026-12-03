@@ -23,6 +23,11 @@ Webapp "Audit Check" l traiteur marocain (allopastilla.site):
   - Mjarrba b mock Supabase: page kat-render, redirect /login bla session, webhook verify GET OK, POST bla signature → 401, cron bla secret → 401.
   - **Mazal:** test m3a Supabase/Meta dyal bssah (run `002_feedback.sql`, template `feedback_commande` approuvé, WA_* + CRON_SECRET f Vercel, webhook URL f Meta).
 
+- ✅ Page 🖨️ Impression (`web/app/print/`): commandes dyal nhar mn Sheet (titre "Mercredi 2 décembre · N commandes", chips livreur "tout rendu" / x/y, tableau, bouton Imprimer, CSS A4 paysage).
+  - Rôle jdid `printer` ("Impression", ex: Meriem): kaychouf ghir /print, ga3 pages khrin → redirect. Run `supabase/003_printer_role.sql`.
+  - Colonnes optionnelles jdad: `COL_LIVREUR` (Livreur), `COL_TIME` (Heure).
+- 🎯 Priorité daba (user): Virements check, Rabat bo7dha f l-bdya.
+
 ## Mazal khassna mn l-user
 1. Smiyat les colonnes dyal les 2 Sheets (ligne 1) — defaults f `web/.env.example` (COL_*).
 2. allopastilla.site: wach fih API / export?

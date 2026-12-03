@@ -43,3 +43,18 @@ button.ghost { background: transparent; color: var(--text); border: 1px solid va
   .shell { grid-template-columns: 1fr; } nav.side { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 16px; }
   nav.side .logo { margin: 0 8px 0 0; width: 100%; } nav.side .me { display: none; } main { padding: 16px; }
 }
+
+/* Page impression */
+.print-title { color: #c0392b; margin: 8px 0; } .print-title span { color: var(--muted); font-size: 15px; font-weight: 500; margin-left: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { border: 1px solid currentColor; border-radius: 99px; padding: 3px 12px; font-size: 13px; font-weight: 600; }
+.print-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.print-table th, .print-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+@media print {
+  .side, .no-print { display: none !important; }
+  .shell { display: block; } main { padding: 0 !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .print-table th, .print-table td { border-color: #999; }
+  .chip.ok { background: #e6f4ea; color: #1e7b34; } .chip.warn { background: #fdf3e1; color: #a15c00; }
+  @page { size: A4 landscape; margin: 10mm; }
+}

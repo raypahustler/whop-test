@@ -1,19 +1,22 @@
 import { redirect } from "next/navigation";
 import { supabase } from "./supabase/server";
 
-export const ROLES = { admin: "Admin", supervisor: "Superviseur", staff: "Staff" };
+export const ROLES = { admin: "Admin", supervisor: "Superviseur", staff: "Staff", printer: "Impression" };
 export const REGIONS = { casablanca: "Casablanca", rabat: "Rabat" };
 
-export async function getProfile() {
+export async function getProfile(opts = {}) {
   const sb = await supabase();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect("/login");
   const { data: profile } = await sb.from("profiles").select("*").eq("id", user.id).single();
-  return { sb, user, profile: profile || { role: "staff", region: null } };
+  const p = profile || { role: "staff", region: null };
+  // Rôle "Impression": kaychouf ghir /print
+  if (p.role === "printer" && !opts.printPage) redirect("/print");
+  return { sb, user, profile: p };
 }
 
 export async function requireRole(...roles) {
-  const ctx = await getProfile();
+  const ctx = await getProfile({ printPage: roles.includes("printer") });
   if (!roles.includes(ctx.profile.role)) redirect("/?denied=1");
   return ctx;
 }
